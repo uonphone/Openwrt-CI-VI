@@ -4,6 +4,10 @@
 CONFIG_PACKAGE_luci-app-homeproxy=y
 CONFIG_PACKAGE_luci-app-smartdns=y
 CONFIG_PACKAGE_luci-i18n-smartdns-zh-cn=y
+CONFIG_PACKAGE_luci-app-oaf=y         # 行为管理
+CONFIG_PACKAGE_luci-app-easytier=y     # 组网工具
+CONFIG_PACKAGE_luci-i18n-easytier-zh-cn=y
+CONFIG_PACKAGE_luci-app-gecoosac=y     # 工具
 
 # ==========================================
 # 基础网络与远程访问 (保留实用工具)
@@ -17,15 +21,9 @@ CONFIG_PACKAGE_luci-app-wolultra=y     # 网络唤醒
 # 删除的冗余/高耗能插件
 # ==========================================
 # CONFIG_PACKAGE_luci-app-adguardhome is not set  # 剔除重型DNS
-# CONFIG_PACKAGE_luci-app-oaf is not set          # 剔除高耗能行为管理
-# CONFIG_PACKAGE_luci-app-easytier is not set     # 剔除组网工具
 # CONFIG_PACKAGE_luci-app-natmapt is not set      # 剔除冗余穿透工具
-# CONFIG_PACKAGE_luci-app-gecoosac is not set     # 剔除边缘工具
 # CONFIG_PACKAGE_luci-app-mini-diskmanager is not set # 剔除复杂磁盘管理
 # CONFIG_PACKAGE_luci-app-partexp is not set      # 剔除分区扩容
-# CONFIG_PACKAGE_luci-app-attendedsysupgrade is not set
-# CONFIG_PACKAGE_luci-app-samba4 is not set
-# CONFIG_PACKAGE_luci-app-wol is not set
 
 # ==========================================
 # 参数调整 (保持编译效率)
@@ -43,6 +41,7 @@ CONFIG_TARGET_ROOTFS_INITRAMFS=n
 # 内核调整 (仅保留核心与常用驱动)
 # ==========================================
 # 基础网络与防火墙
+CONFIG_PACKAGE_kmod-nf-conntrack=y
 CONFIG_PACKAGE_kmod-nft-core=y
 CONFIG_PACKAGE_kmod-nft-offload=y
 CONFIG_PACKAGE_kmod-nft-tproxy=y
@@ -53,26 +52,33 @@ CONFIG_PACKAGE_kmod-nf-nat=y
 CONFIG_PACKAGE_kmod-nf-nat6=y
 
 # 存储与USB (仅保留基础存储支持，剔除声卡/冷门网卡)
+CONFIG_PACKAGE_kmod-fs-btrfs=y
+CONFIG_PACKAGE_kmod-fs-ksmbd=y
+CONFIG_PACKAGE_kmod-fuse=y
+CONFIG_PACKAGE_kmod-inet-diag=y
+CONFIG_PACKAGE_kmod-nvme=y
 CONFIG_PACKAGE_kmod-usb-core=y
 CONFIG_PACKAGE_kmod-usb3=y
 CONFIG_PACKAGE_kmod-usb-storage=y
 CONFIG_PACKAGE_kmod-usb-storage-uas=y
-CONFIG_PACKAGE_kmod-fs-btrfs=y
-CONFIG_PACKAGE_kmod-fs-ksmbd=y
-CONFIG_PACKAGE_kmod-fuse=y
-CONFIG_PACKAGE_kmod-nvme=y
 # 剔除了大量 kmod-usb-net-*, kmod-usb-audio, kmod-sound-core 等
 
 # ==========================================
 # 组件调整 (基础依赖与轻量工具)
 # ==========================================
-CONFIG_PACKAGE_luci-base=y
-CONFIG_PACKAGE_luci-compat=y
 CONFIG_PACKAGE_curl=y
+CONFIG_PACKAGE_easytier=y
+CONFIG_PACKAGE_firewall4=y
+CONFIG_PACKAGE_htop=y
 CONFIG_PACKAGE_ip-full=y
 CONFIG_PACKAGE_iperf3=y
-CONFIG_PACKAGE_htop=y
+CONFIG_PACKAGE_luci-base=y
+CONFIG_PACKAGE_luci-compat=y
+CONFIG_PACKAGE_ucode-mod-digest=y
+CONFIG_PACKAGE_miniupnpd-nftables=y
+CONFIG_PACKAGE_oaf=y
+CONFIG_PACKAGE_open-app-filter=y
 CONFIG_PACKAGE_openssl-util=y
 CONFIG_PACKAGE_smartmontools=y
 CONFIG_PACKAGE_usbutils=y
-# 剔除了 adguardhome, appfilter, 大量分区工具(cfdisk/gdisk/sfdisk等), 音频相关组件
+# 剔除了 adguardhome, 大量分区工具(cfdisk/gdisk/sfdisk等), 音频相关组件
